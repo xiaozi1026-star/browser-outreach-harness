@@ -43,7 +43,7 @@ def test_render_single_page_pdf_300dpi_png_and_highlight_card(tmp_path: Path) ->
 
     with pymupdf.open(str(pdf_file)) as doc:
         assert doc.page_count == 1
-        text = doc[0].get_text()
+        text = doc[0].get_text().replace("\xa0", " ")
         assert "张明" in text
         assert "AI Agent" in text
 
@@ -93,15 +93,23 @@ def test_single_page_overflow_raises_error(tmp_path: Path) -> None:
         render_tailored_resume_bundle(bloated, tailor, tmp_path, dpi=240)
 
 
+def _make_timezone_neutral_prefs(tmp_path: Path) -> Path:
+    prefs = json.loads((EXAMPLES_DIR / "preferences.example.json").read_text(encoding="utf-8"))
+    prefs.setdefault("pacing", {})["enforce_active_hours"] = False
+    out = tmp_path / "preferences.ci.json"
+    out.write_text(json.dumps(prefs, ensure_ascii=False), encoding="utf-8")
+    return out
+
+
 def test_cli_end_to_end_smoke_and_zero_pii(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     state_path = tmp_path / "pacing_state.json"
-    db_path = tmp_path / "ledger.sqlite"
     out_dir = tmp_path / "rendered"
+    prefs_path = _make_timezone_neutral_prefs(tmp_path)
 
-    assert outreach_cli.main(["preflight", "--state", str(state_path), "--config", str(EXAMPLES_DIR / "preferences.example.json")]) == 0
+    assert outreach_cli.main(["preflight", "--state", str(state_path), "--config", str(prefs_path)]) == 0
     _ = capsys.readouterr()
 
-    assert outreach_cli.main(["score-jd", "--prefs", str(EXAMPLES_DIR / "preferences.example.json"), "--job", str(EXAMPLES_DIR / "sample_job.example.json")]) == 0
+    assert outreach_cli.main(["score-jd", "--prefs", str(prefs_path), "--job", str(EXAMPLES_DIR / "sample_job.example.json")]) == 0
     score_payload = json.loads(capsys.readouterr().out)
     assert score_payload["passed_threshold"] is True
 
@@ -136,6 +144,7 @@ def test_direct_script_execution_via_subprocess() -> None:
         cwd=str(ROOT_DIR),
         capture_output=True,
         text=True,
+        encoding="utf-8",
         check=False,
     )
     assert proc.returncode == 0
@@ -179,12 +188,13 @@ def test_prepare_wave_batch_pipeline_and_staging(tmp_path: Path, capsys: pytest.
     )
 
     stage_dir = tmp_path / "uploads"
+    prefs_path = _make_timezone_neutral_prefs(tmp_path)
     rc = outreach_cli.main(
         [
             "prepare-wave",
             "--manifest", str(manifest_path),
             "--master", str(EXAMPLES_DIR / "master_profile.example.json"),
-            "--config", str(EXAMPLES_DIR / "preferences.example.json"),
+            "--config", str(prefs_path),
             "--state", str(tmp_path / "state.json"),
             "--db", str(tmp_path / "ledger.sqlite"),
             "--out-dir", str(tmp_path / "resumes"),
