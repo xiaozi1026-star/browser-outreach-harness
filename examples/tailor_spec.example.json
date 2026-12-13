@@ -1,0 +1,28 @@
+{
+  "target_company": "深穹智能科技有限公司",
+  "target_role": "AI Agent 架构工程师",
+  "jd_keywords": ["Multi-Agent", "MCP", "RAG", "LangGraph", "FastAPI", "评测"],
+  "tailored_summary": "3年 Python/FastAPI 后端与大模型应用落地经验，深耕 Multi-Agent 状态机编排、MCP 工具沙箱与 RAG 低时延检索优化，具备 450+ 样本自动化评测门禁建设实战。",
+  "ordered_skills": [
+    "Python",
+    "Multi-Agent",
+    "LangGraph",
+    "MCP",
+    "RAG",
+    "FastAPI",
+    "Pytest",
+    "Redis",
+    "PostgreSQL",
+    "Docker"
+  ],
+  "selected_experience_ids": ["exp_starlight", "exp_cloudpivot"],
+  "selected_project_ids": ["proj_evalgate"],
+  "highlight_bullets": [
+    "主导企业级 Multi-Agent 编排引擎与工具沙箱，任务一次通过率从 64% 提升至 91%",
+    "重构混合 RAG 检索+重排管线与语义缓存，P95 时延降低 42%（3.2s -> 1.85s）",
+    "搭建 450+ 黄金样本自动化回归评测门禁，累计阻断 12 次 Prompt 退化上线",
+    "高并发 FastAPI 异步网关日均支撑 300 万+ 事件，SLA 达 99.95%"
+  ],
+  "greeting_text": "针对贵司 AI Agent 架构方向补充自荐：我有 3 年 Python 后端与多智能体工程经验，曾主导 Multi-Agent 状态机编排（任务一次通过率提至 91%）及 RAG 时延优化（降低 42%），并搭建 450+ 样本自动化评测门禁，与贵团队方向高度契合。先附一页高清定制简历图供预览，期待交流！",
+  "allowlisted_terms": []
+}

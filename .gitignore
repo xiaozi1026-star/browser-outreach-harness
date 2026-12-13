@@ -1,0 +1,25 @@
+# Python & uv caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Runtime state, ledgers, and generated user assets (never commit personal data)
+runtime/
+output/
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# OS artifacts
+.DS_Store
+Thumbs.db

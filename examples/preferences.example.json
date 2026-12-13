@@ -1,0 +1,37 @@
+{
+  "pacing": {
+    "adaptive_speed": true,
+    "max_applies_per_15m": 6,
+    "max_applies_per_hour": 18,
+    "max_applies_per_day": 45,
+    "warmup_mode": false,
+    "min_match_score": 75.0,
+    "enforce_active_hours": true,
+    "active_hour_start": 8,
+    "active_hour_end": 23
+  },
+  "matching": {
+    "target_cities": ["上海", "杭州", "北京", "深圳"],
+    "min_monthly_salary_k": 25,
+    "min_daily_salary_rmb": 180,
+    "reject_outsourcing": true,
+    "reject_pure_annotation": true,
+    "enable_synonyms": true,
+    "blacklisted_companies": ["示例外包服务公司"],
+    "blacklisted_keywords": ["驻场外派", "纯电话销售"],
+    "must_have_any_keywords": ["Agent", "大模型", "RAG", "Python"],
+    "core_skills": ["Python", "Agent", "RAG", "LangGraph", "MCP", "评测"],
+    "bonus_skills": ["FastAPI", "Redis", "PostgreSQL", "Docker", "工作流"],
+    "target_role_keywords": ["Agent", "大模型", "AI", "智能体", "Python"],
+    "min_match_score": 75.0
+  },
+  "ledger": {
+    "reapply_cooldown_days": 30,
+    "max_same_company_per_day": 2
+  },
+  "delivery": {
+    "primary_image_mode": "full_page_png",
+    "also_send_highlight_card": false,
+    "auto_send_pdf_on_reply": true
+  }
+}

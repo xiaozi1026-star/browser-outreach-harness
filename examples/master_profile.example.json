@@ -1,0 +1,69 @@
+{
+  "basics": {
+    "name": "张明",
+    "phone": "13800138000",
+    "email": "zhangming@example.com",
+    "city": "上海",
+    "experience_years": "3年研发经验",
+    "experience_short": "3年",
+    "github": "github.com/alexchen-demo"
+  },
+  "default_target_role": "AI Agent 研发工程师",
+  "default_summary": "3年 Python/Go 后端与大模型应用工程经验，专注多智能体工作流编排、RAG 检索质量优化与确定性评测门禁落地。",
+  "skills": [
+    "Python",
+    "FastAPI",
+    "LangGraph",
+    "Multi-Agent",
+    "RAG",
+    "MCP",
+    "PostgreSQL",
+    "Redis",
+    "Docker",
+    "Pytest"
+  ],
+  "education": [
+    {
+      "school": "江城理工大学",
+      "degree": "硕士",
+      "major": "计算机科学与技术",
+      "period": "2020.09 - 2023.06",
+      "honors": "校级优秀研究生"
+    }
+  ],
+  "experiences": [
+    {
+      "id": "exp_starlight",
+      "company": "星海智算科技有限公司",
+      "base_role": "AI 应用研发工程师",
+      "period": "2024.03 - 至今",
+      "bullets": [
+        "主导企业级多智能体任务编排引擎开发，引入状态机回滚与工具权限沙箱，核心业务任务一次通过率从 64% 提升至 91%。",
+        "重构混合向量+BM25检索增强（RAG）管线并接入重排模型，结合 Redis 语义缓存将 P95 响应时延从 3.2s 降至 1.85s（降低 42%）。",
+        "搭建自动化回归评测门禁与 Trace 可观测平台，覆盖 450+ 黄金样本集，阻断 Prompt 退化上线 12 次。"
+      ]
+    },
+    {
+      "id": "exp_cloudpivot",
+      "company": "云枢网络科技有限公司",
+      "base_role": "后端开发工程师",
+      "period": "2023.07 - 2024.02",
+      "bullets": [
+        "负责高并发异步任务调度与 Webhook 分发网关（Python/FastAPI + RabbitMQ），支撑日均 300 万+ 事件稳定投递，SLA 99.95%。",
+        "设计多租户限流熔断中间件（令牌桶+滑动窗口），消除下游第三方接口抖动引发的级联超时故障。"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj_evalgate",
+      "name": "OpenAgent-EvalGate 开源评测工具集",
+      "role": "核心作者",
+      "period": "2025.01 - 至今",
+      "tech_stack": "Python / MCP / SQLite",
+      "bullets": [
+        "设计确定性 JSON Schema 断言与安全审计流水线，支持本地零依赖运行回归测试，GitHub 获得 380+ Stars。"
+      ]
+    }
+  ]
+}

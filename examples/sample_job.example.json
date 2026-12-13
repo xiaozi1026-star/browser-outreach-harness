@@ -1,0 +1,10 @@
+{
+  "job_id": "role_demo_987654",
+  "company": "深穹智能科技有限公司",
+  "job_title": "AI Agent 架构工程师",
+  "city": "上海",
+  "salary_text": "30-50K·15薪",
+  "recruiter_name": "林女士",
+  "hr_active_hint": "今日活跃",
+  "jd_text": "岗位职责：\n1. 负责企业级 Multi-Agent 任务编排框架与 MCP 工具生态接入研发；\n2. 主导 RAG 知识库检索召回与重排优化，降低长链路推理响应时延；\n3. 建立 Agent 自动化评测基准（Eval）与线上行为安全护栏，保障复杂工具调用稳定性。\n任职要求：\n1. 计算机相关专业本科及以上学历，2年以上 Python / FastAPI 后端或大模型应用开发经验；\n2. 深入理解 LangGraph / Multi-Agent 状态机编排与向量检索工程实践；\n3. 有 Redis / PostgreSQL 高并发调优及可观测评测经验者优先。"
+}
